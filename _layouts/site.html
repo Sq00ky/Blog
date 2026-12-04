@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% assign site_root = site.url | append: '#' | replace: '/#', '' | remove: '#' %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
+  {% capture page_desc %}{% if page.description %}{{ page.description | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}{% endcapture %}
+  {% capture page_title %}{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}{% endcapture %}
+  {% capture page_image %}{% if page.image %}{{ site_root }}{{ page.image }}{% else %}{{ site_root }}/assets/img/blog-image.png{% endif %}{% endcapture %}
+  <meta name="description" content="{{ page_desc | strip | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@{{ site.twitter_username }}">
+  <meta name="twitter:title" content="{{ page_title | escape }}">
+  <meta name="twitter:description" content="{{ page_desc | strip | escape }}">
+  <meta property="twitter:image:src" content="{{ page_image | strip }}">
+  <meta property="og:url" content="{{ site_root }}{{ page.url | replace: 'index.html', '' }}">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:image" content="{{ page_image | strip }}">
+  <meta property="og:description" content="{{ page_desc | strip | escape }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <link rel="canonical" href="{{ site_root }}{{ page.url | replace: 'index.html', '' }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="shortcut icon" href="{{ '/assets/img/icons/favicon.ico' | relative_url }}" type="image/x-icon">
+  <meta name="theme-color" content="#22323a">
+  <script>(function(){var d=document.documentElement;try{if(localStorage.getItem('theme')==='light')d.classList.add('light');var v=JSON.parse(sessionStorage.getItem('field:v2:vars')||'null');if(v){d.style.setProperty('--accent-h',v.h);d.style.setProperty('--tint',v.tint);d.style.setProperty('--field-base',v.base);}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body class="{{ layout.body_class }} {{ page.body_class }}">
+{% include site-nav.html %}
+{{ content }}
+{% include site-foot.html %}
+<script id="site-posts" type="application/json">[{% for p in site.posts %}{"t":{{ p.title | jsonify | replace: '</', '<\/' }},"u":{{ p.url | relative_url | jsonify }},"d":"{{ p.date | date: '%Y-%m-%d' }}","g":{{ p.tags | jsonify | replace: '</', '<\/' }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+{% if site.artwork_bg.enabled != false %}
+{% comment %} colours come from: page bg_image > page image > artwork_bg.image > profile_picture {% endcomment %}
+{% assign art_src = page.bg_image | default: page.image | default: site.artwork_bg.image | default: site.profile_picture %}
+{% assign art_fallback = site.artwork_bg.image | default: site.profile_picture %}
+{% unless art_src contains '://' %}{% assign art_src = art_src | relative_url %}{% endunless %}
+{% unless art_fallback contains '://' %}{% assign art_fallback = art_fallback | relative_url %}{% endunless %}
+<script src="{{ '/assets/js/field.js' | relative_url }}" data-src="{{ art_src | escape }}" data-fallback="{{ art_fallback | escape }}" data-speed="{{ site.artwork_bg.speed | default: 1 }}" data-saturation="{{ site.artwork_bg.saturation | default: 1.55 }}" data-dim="{{ site.artwork_bg.dim | default: 0.16 }}"></script>
+{% endif %}
+<script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
+</html>

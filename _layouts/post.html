@@ -1,26 +1,51 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-    {% include head.html %}
-    <body>
-        {% include svg-icons.html %}
-        {% include header-post.html %}
-        {% include tree-posts.html %}
-        <section class="post" itemscope itemtype="http://schema.org/BlogPosting">
-            {% if page.date %}
-                <div class="time">
-                    <time itemprop="datePublished" datetime="{{ page.date }}">{{ page.date | date_to_string }}</time>
-                </div>
-            {% endif %}
-            <h1 class="post-title" itemprop="name">{{ page.title }}</h1>
-
-            <article role="article" id="scroll" class="post-content" itemprop="articleBody">
-                {{ content }}
-            </article>
-
-            {% include share.html %}
-            {% include comments.html %}
-            {% include footer.html %}
-            {% include scripts.html %}
-        </section>
-    </body>
-</html>
+---
+layout: site
+nav: posts
+body_class: page-post no-toc
+---
+{% assign site_root = site.url | append: '#' | replace: '/#', '' | remove: '#' %}
+{% assign words = content | strip_html | number_of_words %}
+{% assign mins = words | plus: 115 | divided_by: 230 %}
+{% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+<header class="top post-top">
+  <canvas class="field" data-field></canvas>
+  <div class="wrap">
+    <h1{% if page.title.size > 56 %} class="long"{% endif %}>{{ page.title | escape }}</h1>
+    <div class="post-meta">
+      <p class="when"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %-d, %Y' }}</time><span>·</span>{{ mins }} min read</p>
+      {% if page.tags.size > 0 %}
+      <nav class="chips" aria-label="Tags">{% for tag in page.tags %}<a class="chip" href="{{ '/tags/' | relative_url }}#{{ tag | downcase | replace: ' ', '-' | url_encode }}">{{ tag | escape }}</a>{% endfor %}</nav>
+      {% endif %}
+    </div>
+  </div>
+</header>
+<main itemscope itemtype="http://schema.org/BlogPosting">
+  <meta itemprop="headline" content="{{ page.title | escape }}">
+  <meta itemprop="datePublished" content="{{ page.date | date_to_xmlschema }}">
+  <div class="with-side wrap">
+    <div class="article-main">
+      <details class="toc-mini" id="toc-mini">
+        <summary><span class="lbl">On this page</span><span class="cur" id="toc-cur"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ol></ol>
+      </details>
+      <article class="prose" id="prose" itemprop="articleBody">
+{{ content }}
+      </article>
+    </div>
+    <aside class="toc" id="toc" aria-label="On this page"><h2>On this page</h2><ol></ol></aside>
+  </div>
+  <footer class="post-end wrap">
+    <div class="share">
+      <span>Share</span>
+      <button type="button" id="copy-link" data-url="{{ site_root }}{{ page.url }}">Copy link</button>
+      <a href="https://twitter.com/intent/tweet?text={{ page.title | url_encode }}&amp;url={{ site_root | append: page.url | url_encode }}&amp;via={{ site.twitter_username }}" target="_blank" rel="noopener">Post on X</a>
+    </div>
+    {% if page.previous or page.next %}
+    <nav class="pager" aria-label="More posts">
+      {% if page.previous %}<a class="older" href="{{ page.previous.url | relative_url }}"><span class="lbl">← Older</span><span class="ttl">{{ page.previous.title | escape }}</span></a>{% endif %}
+      {% if page.next %}<a class="newer" href="{{ page.next.url | relative_url }}"><span class="lbl">Newer →</span><span class="ttl">{{ page.next.title | escape }}</span></a>{% endif %}
+    </nav>
+    {% endif %}
+  </footer>
+</main>
+<div class="viewer" id="viewer" tabindex="-1" role="dialog" aria-label="Image" hidden><img alt=""></div>

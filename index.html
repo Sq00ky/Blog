@@ -1,3 +1,42 @@
 ---
-layout: default
+layout: site
+nav: home
+body_class: page-home
 ---
+{% assign recent = site.home_posts | default: 5 %}
+<header class="top home-top">
+  <canvas class="field" data-field></canvas>
+  <div class="top-in wrap">
+    <img class="avatar" src="{{ site.profile_picture }}" alt="{{ site.user_title | default: site.username }}" width="112" height="112">
+    <h1>{{ site.user_title | default: site.username }}</h1>
+    <nav class="socials" aria-label="Elsewhere">
+      {% if site.email %}<a href="mailto:{{ site.email }}">Email</a>{% endif %}
+      {% if site.twitter_username %}<a href="https://twitter.com/{{ site.twitter_username }}" target="_blank" rel="noopener">Twitter</a>{% endif %}
+      {% if site.github_username %}<a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+      {% if site.linkedin_public_url %}<a href="https://www.linkedin.com/in/{{ site.linkedin_public_url }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap home-main">
+  <section class="home-sec" aria-labelledby="recent-heading">
+    <div class="sec-head"><h2 id="recent-heading">Recent posts</h2><a class="more" href="{{ '/posts/' | relative_url }}">All {{ site.posts.size }} posts →</a></div>
+    <ol class="rows hover" id="recent-posts">
+      {% for post in site.posts limit: recent %}{% include post-row.html post=post %}{% endfor %}
+    </ol>
+  </section>
+  {% if site.projects.size > 0 %}
+  <section class="home-sec" aria-labelledby="projects-heading">
+    <div class="sec-head"><h2 id="projects-heading">Projects</h2>{% if site.github_username %}<a class="more" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">More on GitHub →</a>{% endif %}</div>
+    <ul class="projects">
+      {% for project in site.projects %}
+      <li><a class="project" href="{{ project.url }}" target="_blank" rel="noopener" data-repo="{{ project.url | remove: 'https://github.com/' | remove: 'http://github.com/' }}">
+        <span class="p-head"><svg class="p-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.75A1.75 1.75 0 0 1 3.75 1h8.5c.41 0 .75.34.75.75v10.5a.75.75 0 0 1-.75.75H4.5a1 1 0 0 0 0 2h7.75a.75.75 0 0 1 0 1.5H4.5A2.5 2.5 0 0 1 2 14V2.75Zm1.5 9.4c.31-.1.64-.15 1-.15h7V2.5H3.75a.25.25 0 0 0-.25.25v9.4Z" fill="currentColor"/></svg><span class="p-name">{{ project.name | escape }}</span><svg class="p-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5h7v7M12.25 3.75 3.75 12.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        {% if project.description %}<span class="p-desc">{{ project.description | escape }}</span>{% endif %}
+        <span class="p-foot">{% if project.language %}<span class="p-lang"><i data-lang="{{ project.language | escape }}"></i>{{ project.language | escape }}</span>{% endif %}<span class="p-stars" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 3.95 4.35.6-3.17 3.03.77 4.32L8 11.43 4.15 13.5l.77-4.32L1.75 6.15l4.35-.6L8 1.6Z" fill="currentColor"/></svg><span></span></span></span>
+      </a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</main>

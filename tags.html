@@ -1,37 +1,38 @@
 ---
-layout: minimal
-title: "#Tags"
+layout: site
+title: Tags
+nav: tags
 permalink: /tags/index.html
 description: "Take a look at my beautiful tags."
+body_class: page-tags
 ---
-
-<h2>Tags</h2>
-<div class="tags">
-{% assign tags_list = site.tags %}
-  {% if tags_list.first[0] == null %}
-    {% for tag in tags_list %}
-        <a data-scroll href="#{{ tag | slugify }}">{{ tag }}</a>
-    {% endfor %}
-  {% else %}
-    {% for tag in tags_list %}
-        <a data-scroll href="#{{ tag[0] | slugify }}">{{ tag[0] }}</a>
-    {% endfor %}
-  {% endif %}
-{% assign tags_list = nil %}
-</div>
-
-{% for tag in site.tags  %}
-    <span class="tag-title" id="{{ tag[0] | slugify }}">{{ tag[0] }}</span>
-    <ul class="post-list">
-        {% assign pages_list = tag[1] %}
-        {% for post in pages_list reversed %}
-            {% if post.title != null %}
-            {% if group == null or group == post.group %}
-            <li><a href="{{ site.url }}{{ post.url }}">{{ post.title }}<span class="entry-date"><time datetime="{{ post.date | date_to_xmlschema }}" itemprop="datePublished">{{ post.date | date: "%B %d, %Y" }}</time></a></li>
-            {% endif %}
-            {% endif %}
-        {% endfor %}
-        {% assign pages_list = nil %}
-        {% assign group = nil %}
-    </ul>
-{% endfor %}
+{% capture sort_toggle %}<div class="sort" role="group" aria-label="Sort tags"><button type="button" data-sort="count">Most used</button><button type="button" data-sort="az">A–Z</button></div>{% endcapture %}
+<header class="top page-top">
+  <canvas class="field" data-field></canvas>
+  <div class="top-in wrap">
+    <h1>Tags</h1>
+    <p class="meta" id="meta" data-posts="{{ site.posts.size }}">{{ site.tags.size }} tags · {{ site.posts.size }} posts</p>
+  </div>
+</header>
+<main class="with-side wrap tags-main">
+  <div>
+    <nav class="tag-cloud" aria-label="All tags">
+      <div class="side-head"><h2>All tags</h2>{{ sort_toggle }}</div>
+      <div class="cloud" id="tag-cloud-list"></div>
+    </nav>
+    <div id="tag-sections">
+      {% for tag in site.tags %}
+      <section class="tag-sec" id="{{ tag[0] | downcase | replace: ' ', '-' | escape }}" data-name="{{ tag[0] | escape }}">
+        <h2><span class="name">{{ tag[0] | escape }}</span><span class="n">{{ tag[1].size }} {% if tag[1].size == 1 %}post{% else %}posts{% endif %}</span></h2>
+        <ol class="rows hover">
+          {% for post in tag[1] reversed %}{% include post-row.html post=post %}{% endfor %}
+        </ol>
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+  <aside class="toc" id="side" aria-label="All tags">
+    <div class="side-head"><h2>All tags</h2>{{ sort_toggle }}</div>
+    <ol id="tag-index"></ol>
+  </aside>
+</main>

@@ -1,16 +1,19 @@
 ---
-layout: compress
+layout: site
+title: Posts
+nav: posts
+body_class: page-posts
 ---
-
-<!DOCTYPE html>
-<html lang="pt-br">
-    {% include head.html %}
-    <body>
-        <div class="page_posts">
-        {% include svg-icons.html %}
-        {% include header-post.html %}
-        {% include tree-posts.html %}
-        </div>
-        {% include scripts.html %}
-    </body>
-</html>
+<header class="top page-top">
+  <canvas class="field" data-field></canvas>
+  <div class="top-in wrap">
+    <h1>Posts</h1>
+    <p class="meta" id="meta">{{ site.posts.size }} posts · {{ site.posts.last.date | date: '%Y' }} – {{ site.posts.first.date | date: '%Y' }}</p>
+  </div>
+</header>
+<main class="list wrap">
+  <ol class="rows" id="post-list">
+    {% for post in site.posts %}{% include post-row.html post=post %}{% endfor %}
+  </ol>
+  <p class="empty" id="empty" hidden><span></span><button type="button">Clear search</button></p>
+</main>

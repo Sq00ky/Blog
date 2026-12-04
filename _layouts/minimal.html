@@ -1,20 +1,15 @@
 ---
-layout: compress
+layout: site
+body_class: page-simple
 ---
-
-<!DOCTYPE html>
-<html lang="pt-br">
-    {% include head.html %}
-    <body>
-        {% include svg-icons.html %}
-        {% include header-post.html %}
-        {% include tree-posts.html %}
-        <section class="post" itemscope itemtype="http://schema.org/WebPage">
-
-            <article role="article" id="scroll" class="post-content" role="main" itemprop="mainContentOfPage">
-                {{ content }}
-            </article>
-            {% include scripts.html %}
-        </section>
-    </body>
-</html>
+<header class="top page-top">
+  <canvas class="field" data-field></canvas>
+  <div class="top-in wrap">
+    <h1>{{ page.title | escape }}</h1>
+  </div>
+</header>
+<main class="wrap page-main">
+  <article class="prose">
+{{ content }}
+  </article>
+</main>

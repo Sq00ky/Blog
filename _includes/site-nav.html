@@ -1,0 +1,24 @@
+{% assign nav = page.nav | default: layout.nav %}
+<header class="nav">
+  <canvas class="field" data-field></canvas>
+  <div class="nav-in wrap">
+    <nav class="links" aria-label="Site">
+      <a href="{{ '/' | relative_url }}" data-key="1"{% if nav == 'home' %} class="is-on" aria-current="page"{% endif %}>Home</a>
+      <a href="{{ '/posts/' | relative_url }}" data-key="2"{% if nav == 'posts' %} class="is-on"{% unless page.layout == 'post' %} aria-current="page"{% endunless %}{% endif %}>Posts</a>
+      <a href="{{ '/tags/' | relative_url }}" data-key="3"{% if nav == 'tags' %} class="is-on" aria-current="page"{% endif %}>Tags</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="search" id="search" role="search">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.4 10.4 3.4 3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input type="search" id="q" placeholder="Search posts" aria-label="Search posts" spellcheck="false" autocomplete="off">
+        <button class="clear" type="button" id="clear" aria-label="Clear search">×</button>
+        <div class="results" id="results" role="listbox" aria-label="Matching posts" hidden></div>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Light mode">
+        <svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.4 12.6A6.9 6.9 0 0 1 7.4 3.6a6.9 6.9 0 1 0 9 9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+  {% if page.layout == 'post' %}<div class="progress" id="progress" aria-hidden="true"></div>{% endif %}
+</header>
