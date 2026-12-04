@@ -51,14 +51,14 @@ links:
 # projects on the home page (description and language are shown on the cards;
 # star counts are fetched live from GitHub)
 projects:
+  - name: iDrive6 Android Auto
+    url: https://github.com/Sq00ky/Supra-iDrive6-Android-Auto
+    description: A Native Android Auto port for BMWs iDrive6.
+    language: C++
   - name: Session Spoofing
     url: https://github.com/Sq00ky/SMB-Session-Spoofing
     description: Creates a fake SMB session to lure attackers into accessing a honey-device.
     language: C++
-  - name: LeetLinked
-    url: https://github.com/Sq00ky/LeetLinked
-    description: A Google/Bing scraping tool for LinkedIn.
-    language: Python
   - name: Clipboard Data Stealer
     url: https://github.com/Sq00ky/Clipboard-Data-Stealer
     description: Copies clipboard data and uploads it to a webserver of your choice.
